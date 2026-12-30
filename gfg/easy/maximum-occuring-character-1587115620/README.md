@@ -23,35 +23,28 @@ Explanation: 't' and 'u' are the characters with the same frequency, but 't' is 
 **Language:** Java  
 **Runtime:** 0.04 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-30T07:06:25.524Z  
+**Submitted:** 2026-12-30T08:58:36.628Z  
 
 ```java
 class Solution {
   public char maxOccurringChar(String s) {
     // code here
     int n = s.length();
-    int maxFreq = -1;
+    int [] freqArr = new int[26];
+    for (int i = 0; i < n ; i++) {
+        char ch = s.charAt(i);
+        int idx = ch-97;
+        freqArr[idx]++;
+    }
+    int maxFreq = 0;
     char ans = s.charAt(0);
-    char[] arr = s.toCharArray();
-    Arrays.sort(arr);
-    int i = 0, j = 0;
-    while (j < n) {
-      if (arr[i] == arr[j])
-        j++;
-      else {
-        int freq = j - i;
-        if (freq > maxFreq) {
-          maxFreq = freq;
-          ans = arr[i];
+    for (int i = 0; i < 26; i++) {
+        if(freqArr[i]>maxFreq){
+            maxFreq=freqArr[i];
+            ans = (char)(i+97);
         }
-        i = j;
-      }
     }
-    int freq = j - i;
-    if (freq > maxFreq) {
-      maxFreq = freq;
-      ans = arr[i];
-    }
+    
     return ans;
   }
 }
